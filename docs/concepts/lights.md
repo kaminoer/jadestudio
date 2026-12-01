@@ -19,10 +19,13 @@ The baker uses the engine's own formula: `ambient + Σ light colour × N·L × l
 | `--occlusion` | | Darker corners, from short hemisphere rays |
 | `--light-maps` | | GPU-baked shadow textures on floors (D3D11 compute with a BVH, 4×4 supersampling per texel, soft sun edges). Falls back to the CPU if there's no D3D11 device |
 | `--match` | | Bakes every baked visual the mod added and links run-time objects (flames, weapons) to the room's ambient/fog pair, so statics and dynamics share one ambient |
+| `--game` (**The game's geometry too**) | | Also bakes the game's own static geometry of the room, shadow light maps on its floors included |
+| **Relight this room** | Room menu / `relight --room` | Bakes a game room's stored colours anew and keeps its look: soft shadows, darker corners and light bounced between its surfaces |
 | **Bake for this object** | Inspector / `vertex-colors --bake` | Bakes one object. |
 | **Light editing** | Inspector / `light --set` | Colour, range, kind, cone, enabled, main bank, channel, shadow projector, per-pixel bank |
 | **Live-only lights** | `--live-only` | A fill or key light for characters that the bake ignores |
-| **Room mood** | `mood` | Ambient, fog, key light and post effect in one step, from presets measured on retail rooms (or copied from any retail room), then a bake |
+| **Room mood** | `mood` | Ambient, fog, key light and post effect in one step, from presets measured on retail rooms (or copied from any retail room), then a bake. The form opens on the room's own values and lights the view as you change them; **Character shadows** adds a shadow projector that follows the Prince |
+| **Live lights** | the level view's shading list | The room lit by its lights as they stand, with the sun's shadows, as Light the room would bake it |
 | **Report / survey** | `light --report`, `--survey` | What each object is actually drawn with, and how retail rooms are lit |
 
 ## Bringing your own lighting
@@ -33,16 +36,16 @@ The baker uses the engine's own formula: `ambient + Σ light colour × N·L × l
 
 ## What it can't do
 
-- **Direct light only.** There's no bounce or radiosity. The flat ambient colour (times the corner occlusion) stands in for bounced light. For real GI, bake it in Blender and import it.
+- **Light the room bakes direct light only.** There's no bounce or radiosity (Relight this room bakes bounced light on the game's rooms). The flat ambient colour (times the corner occlusion) stands in for bounced light. For real GI, bake it in Blender and import it.
 - **Shadow detail depends on triangle size.** Vertex colours can't show a shadow smaller than the mesh's triangles. Use `--subdivide` when importing, or light maps.
 - **Light maps are limited:**
-  - They only go on floors (60% or more of the area facing up), in rooms the mod made.
+  - They only go on floors (60% or more of the area facing up).
   - The projection is top-down, so walls get none.
   - They're shadow-only: the engine draws colour × (1 − alpha) and doesn't add any colour.
   - They're large. At 0.05 m per texel, 7 floors came to about 25 MB of textures.
-- **Only the mod's own statics by default.** Retail objects keep their baked colours unless you bake them one at a time, and placed prefabs need `--prefabs`.
+- **Only the mod's own statics by default.** Retail objects keep their baked colours unless you bake them with `--game` or one at a time, and placed prefabs need `--prefabs`.
 - **Skipped objects:** LOD sets and selectors, skinned meshes, skies, and objects that store no colours. Each skip is listed with a reason.
-- **Not live in the game.** Rebake after moving a light. The level view does preview it.
+- **Not live in the game.** Rebake after moving a light. The level view previews it (**Live lights**).
 - **Character shadows** come from shadow-projector lights (Warrior Within and The Two Thrones only), and only land on visuals flagged as receivers. Every receiver near a projector is redrawn for each shadow map, every frame, so keep them to a region (`--receive-region`).
 - **Normal-mapped materials** only take per-pixel-bank lights plus the ambient. A room without a per-pixel light leaves them in flat ambient light.
 - **Sands of Time** has no post-effect volumes or shadow projectors.
@@ -52,4 +55,4 @@ The practical workflow:
 1. Place your lights.
 2. Use Room mood or a `--fog-from` room for the ambient and fog.
 3. Run **Light the room** with `--match --shadows --occlusion`, plus `--light-maps` on big open floors.
-4. Bake hero pieces in Blender if you want bounced light.
+4. Bake hero pieces in Blender if you want bounced light on your own geometry.

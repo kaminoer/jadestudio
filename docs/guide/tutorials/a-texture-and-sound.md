@@ -9,7 +9,7 @@ Sample script: `samples/tutorial-a-texture-sound.ps1` does every step below with
 ## Before you start
 
 - A workspace: an unpacked game (File > Unpack a game..., or Open project...). See [Getting started](../getting-started.md).
-- A picture (PNG, TGA, BMP, JPEG or DDS; any size) and a sound (WAV, OGG or FLAC).
+- An image (PNG, TGA, BMP, JPEG or DDS; any size) and a sound (WAV, OGG or FLAC).
 
 ## 1. Make the mod
 
@@ -37,9 +37,9 @@ A texture line looks like `01004F3F Texture 020_Beach_Skydome`. The 8-digit key 
 T2T name few textures: open a room in the level view and pick there, or take a texture's file name in
 `<project>/resources/ROOT/Bin/<room>_wow_*/textures/` (the sample does this).
 
-## 3. Export the game's picture (optional)
+## 3. Export the game's texture (optional)
 
-**Studio:** Tasks > Swap a texture, pick the texture, **Export** (or Build > Export textures...).
+**Studio:** Build > Export textures... (or open the texture in the texture editor: **Export...**).
 
 **CLI:**
 
@@ -49,11 +49,12 @@ jadestudio-cli swap <project> --mod my_first_mod texture --key 01004F3F --export
 
 Paint over it in any image editor.
 
-## 4. Swap the texture
+## 4. Replace the texture
 
-**Studio:** Tasks > Swap a texture: the texture, then your picture (or drop the file on the window), then **Swap**.
+**Studio:** Mod > Change the game > Replace a texture...: the texture, then your image (or drop the file on the
+window), then **Replace the texture**.
 If the texture is used in several places, choose **Everywhere**, **This level** or **This room**. The models that use it
-show the new picture.
+show the new texture.
 
 **CLI:**
 
@@ -61,11 +62,12 @@ show the new picture.
 jadestudio-cli swap <project> --mod my_first_mod texture --key 01004F3F --file my-texture.png
 ```
 
-There is no size limit; `--match-size` resizes your picture to the texture's size.
+There is no size limit; `--match-size` resizes your image to the texture's size.
 
 ## 5. Replace a sound
 
-**Studio:** Tasks > Replace a sound: pick a bank (SoT and WW: `prince`; T2T banks have 3-character names such as
+**Studio:** Mod > Change the game > Replace a sound or music...: pick a bank (SoT and WW: `prince`; T2T banks have
+3-character names such as
 `003`), an event (play it to hear it), then your file. Or the Sounds panel: select the event, **Replace**.
 
 **CLI:**
@@ -76,7 +78,7 @@ jadestudio-cli simple <project> --mod my_first_mod sound prince 0x00030100 my-so
 ```
 
 `simple sounds BANK` lists the events and how many samples each plays (0x00030100 is one of SoT's `prince`
-events: take yours from the list). WW: add `--vorbis` to keep an `.ogg` as Vorbis.
+events: take yours from the list). WW keeps an `.ogg` as Vorbis; add `--no-vorbis` to have it decoded and encoded like a WAV.
 
 ## 6. Check and play
 
@@ -94,7 +96,7 @@ Each change is one row in the Changes panel; Revert takes it out. Edit > Undo wo
 
 ## 7. Build and share
 
-**Studio:** Build > Build and share...: fill in the card (title, version, description, picture), run the checks,
+**Studio:** Build > Build and share...: fill in the card (title, version, description, card image), run the checks,
 **Build .jtmod...**.
 
 **CLI:**
@@ -104,7 +106,3 @@ jadestudio-cli mod <project> --mod my_first_mod --properties --title "My first m
 jadestudio-cli use-mod <project> my_first_mod
 jadestudio-cli jtmod <project> my_first_mod.jtmod
 ```
-
-## What was checked
-
-The sample ran on copies of all three games (see [Sample mods](../samples.md)).

@@ -13,8 +13,8 @@ the bosses' own arenas are larger.
 
 ## 2. Pick the boss
 
-**Studio:** Mod > Create new > Create... > Spawns & checkpoints > **Boss arena**. The **Boss** list shows the game's
-bosses; one the Studio cannot copy says why. **auto** takes the game's first.
+**Studio:** Mod > Create new > Spawns & checkpoints > **Boss arena**. The **Boss** list shows the game's bosses.
+**auto** takes the game's first.
 
 **CLI:**
 
@@ -32,8 +32,7 @@ jadestudio-cli create --describe boss-arena
 
 **Studio:** tick **From the zone's origin**, point 0, 0, 0 (the boss's marker goes there; the whole set turns about
 it). **Intro**: retail (its cutscene), animation (the boss plays its intro animation where it stands) or none. **After
-the fight**: none for a test (retail plays the after-fight cutscene; a change of level is always left out). **Create
-and select**. The plan's "closed" line says no copy names an object of the retail room.
+the fight**: none for a test (retail plays the after-fight cutscene; a change of level is always left out). **Create and select**.
 
 **CLI:**
 
@@ -41,11 +40,11 @@ and select**. The plan's "closed" line says no copy names an object of the retai
 jadestudio-cli create <project> --mod my_arena --what boss-arena --into MyArena@0,0,0 --local --set boss=auto --set after=none
 ```
 
-It takes a while (WW Shahdee: about 20 s): the planner follows every value of the set into other rooms and worlds.
+It takes a while (WW Shahdee: about 20 s).
 
 ## 4. Navigation
 
-The fight needs a grid where the boss stands (its spawner refuses without one: "No Grid of loaded. No Fight").
+The fight needs a grid where the boss stands; without one it does not start.
 
 **Studio:** Room > Enemy navigation... > **Generate**. **CLI:**
 
@@ -60,7 +59,7 @@ jadestudio-cli create <project> --mod my_arena --what checkpoint --into MyArena@
 jadestudio-cli create <project> --mod my_arena --what kill-zone --into MyArena@0,0,-6 --local
 ```
 
-(Studio: Create... > Checkpoint, Create... > Kill zone.)
+(Studio: Mod > Create new > Spawns & checkpoints > Checkpoint, Mod > Create new > Zones & triggers > Kill zone.)
 
 ## 6. Check and play
 
@@ -72,7 +71,3 @@ jadestudio-cli play <project> --level MyArena
 
 Walk into the arena: the intro plays and the boss fights. A WW Kaileena arena brings her summoned guards' spawner;
 T2T Twins, Klompa and the Vizier bring their speed kills and cameras.
-
-## What was checked
-
-The sample made the game's first boss (auto) on copies of all three games.

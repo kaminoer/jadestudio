@@ -55,7 +55,7 @@ room again (`light <project> --room MyZone --match`).
 
 ## 3. A checkpoint
 
-**Studio:** Mod > Create new > Create... > Spawns & checkpoints > **Checkpoint**. Tick **From the zone's origin**,
+**Studio:** Mod > Create new > Spawns & checkpoints > **Checkpoint**. Tick **From the zone's origin**,
 point -2, 2, 0, name it, **Create and select**.
 
 **CLI:**
@@ -66,7 +66,8 @@ jadestudio-cli create <project> --mod my_zone --what checkpoint --into MyZone@-2
 
 ## 4. Enemies
 
-**Studio:** Create... > **Enemy spawner**: the family (or an enemy), the point, **More spawn points** (or **Add the
+**Studio:** Mod > Create new > Spawns & checkpoints > **Enemy spawner**: the family (or an enemy), the point, **More
+spawn points** (or **Add the
 view's point as a spawn point**), the trigger zone near the start. **Create and select**.
 
 **CLI** (world coordinates: the origin plus your offsets):
@@ -95,7 +96,7 @@ jadestudio-cli navigation <project> --mod my_zone --room MyZone --name-root <spa
 
 ## 6. A kill zone under the floor
 
-The Blockout floor has open edges; the level check warns "pit". **Studio:** Create... > Zones & triggers > **Kill
+The Blockout floor has open edges; the level check warns "pit". **Studio:** Mod > Create new > Zones & triggers > **Kill
 zone** (kind fall) below the floor. **CLI:**
 
 ```
@@ -144,7 +145,3 @@ jadestudio-cli use-mod <project> my_zone
 jadestudio-cli cook <project> my_zone.bf --verify
 jadestudio-cli jtmod <project> my_zone.jtmod
 ```
-
-## What was checked
-
-Every step ran on copies of the three games (see [Sample mods](../samples.md) for what refused where).

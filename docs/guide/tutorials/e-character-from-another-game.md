@@ -14,7 +14,7 @@ Sample script: `samples/tutorial-e-other-game-character.ps1` (see [Sample mods](
 ## 1. List the other game's characters
 
 **Studio:** Mod > Create new > Import from another game... (Prefabs panel > Other games) > **Characters**, pick the
-other game's project. Each character shows its bones, meshes, vertices and clips; one that cannot come over says why.
+other game's project. Each character shows its bones, meshes, vertices and clips.
 
 **CLI:**
 
@@ -22,7 +22,7 @@ other game's project. Each character shows its bones, meshes, vertices and clips
 jadestudio-cli import-character <project> --source <other project> --list
 ```
 
-The keys of the characters the Studio's tests use: T2T `6603A4BD` ACT_Enemy_Mahasti (into WW), WW `13016FBF`
+Characters to try: T2T `6603A4BD` ACT_Enemy_Mahasti (into WW), WW `13016FBF`
 ACT_Enemies_Mahasti (into SoT), SoT ACT_SandGuard_01 (into T2T).
 
 ## 2. Choose the base
@@ -49,15 +49,15 @@ the level view looks**. One undo step.
 jadestudio-cli import-character <project> --source <other project> --character 6603A4BD --into MyGuest@1502,-1502,0 --mod my_guest --carry-behaviour
 ```
 
-The output ends with `imported as <name> (<key>)`: the new template's key. The plan lists every call of the source's
-behaviour that has no counterpart here; when one is refused, the base's behaviour runs instead (all the retail
-characters tried so far fall back: they call other behaviours' functions, whose ids differ per game).
+The output ends with `imported as <name> (<key>)`: the new template's key. When this game has no counterpart for
+something its behaviour calls (as with these characters), the base's behaviour runs instead.
 
 ## 4. Make it appear
 
 The imported character is a template, like the game's enemies. A spawner makes it appear.
 
-**Studio:** Create... > **Enemy spawner**, the new character as the enemy, then Room > Enemy navigation... >
+**Studio:** Mod > Create new > Spawns & checkpoints > **Enemy spawner**, the new character as the enemy, then Room >
+Enemy navigation... >
 **Generate**.
 
 **CLI** (the template lives in the zone's room, so name it with `--source`):
@@ -76,7 +76,3 @@ carried clips. Then:
 jadestudio-cli check <project> --mod my_guest
 jadestudio-cli play <project> --level MyGuest
 ```
-
-## What was checked
-
-The sample imported and spawned a character on copies of the three games (see [Sample mods](../samples.md)).

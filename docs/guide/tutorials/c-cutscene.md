@@ -79,7 +79,3 @@ jadestudio-cli cutscene <project> --mod my_cut --room SampleCut --show SampleCut
 
 **Studio:** select the cutscene in the task's room list to **edit** it (parts, lines, actors; one undo step, the same
 keys) or **Remove** it. `--edit NAME ...` and `--remove NAME` on the CLI. Then **Play** and walk into the box.
-
-## What was checked
-
-The sample made this cutscene (lines, subtitles, one actor) on copies of all three games.
